@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="SmartTask - Organise your tasks, manage your time and track your productivity.">
+
+    <title>SmartTask | Smart Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✓</div>
+                <h2>SmartTask</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-link active" data-view="dashboard">
+                    <span>▦</span>
+                    Dashboard
+                </button>
+
+                <button class="nav-link" data-view="all">
+                    <span>☷</span>
+                    My Tasks
+                </button>
+
+                <button class="nav-link" data-view="pending">
+                    <span>◷</span>
+                    Pending Tasks
+                </button>
+
+                <button class="nav-link" data-view="completed">
+                    <span>✓</span>
+                    Completed Tasks
+                </button>
+
+                <button class="nav-link" data-view="calendar">
+                    <span>▦</span>
+                    Calendar
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>SmartTask Productivity App</p>
+                <p>Stay organised. Stay productive.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <h1 id="page-heading">Dashboard</h1>
+
+                    <p class="welcome-text">
+                        Welcome back! Here's your productivity overview.
+                    </p>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button id="dark-mode-toggle" class="theme-toggle">
+                        🌙 Dark Mode
+                    </button>
+
+                    <div id="today-date" class="today-date"></div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon blue">☷</span>
+                    </div>
+
+                    <h2 id="total-count">0</h2>
+
+                    <p>All your tasks</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+
+                    <h2 id="completed-count">0</h2>
+
+                    <p>Successfully completed</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+
+                    <h2 id="pending-count">0</h2>
+
+                    <p>Tasks remaining</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Productivity</span>
+                        <span class="stat-icon purple">↗</span>
+                    </div>
+
+                    <h2 id="progress-count">0%</h2>
+
+                    <p>Overall completion rate</p>
+
+                    <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- REMINDERS -->
+            <section id="reminders-section" class="reminders-section">
+
+                <div class="section-heading">
+
+                    <h2>Task Reminders</h2>
+
+                    <p>
+                        Keep track of your overdue and upcoming tasks.
+                    </p>
+
+                    <button id="enable-notifications-btn" class="backup-button">
+                        Enable Notifications
+                    </button>
+
+                </div>
+
+
+                <div class="reminders-grid">
+
+                    <article class="reminder-card overdue-reminder">
+
+                        <div class="reminder-card-heading">
+                            <h3>Overdue</h3>
+                            <span id="overdue-count" class="reminder-count">0</span>
+                        </div>
+
+                        <div id="overdue-list" class="reminder-list">
+                            <p>No overdue tasks.</p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="reminder-card today-reminder">
+
+                        <div class="reminder-card-heading">
+                            <h3>Due Today</h3>
+                            <span id="today-count" class="reminder-count">0</span>
+                        </div>
+
+                        <div id="today-list" class="reminder-list">
+                            <p>No tasks due today.</p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="reminder-card tomorrow-reminder">
+
+                        <div class="reminder-card-heading">
+                            <h3>Due Tomorrow</h3>
+                            <span id="tomorrow-count" class="reminder-count">0</span>
+                        </div>
+
+                        <div id="tomorrow-list" class="reminder-list">
+                            <p>No tasks due tomorrow.</p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- TASK MANAGEMENT -->
+            <section class="task-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Task Management</h2>
+
+                        <p>
+                            Create, organise and manage your daily tasks.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- ADD TASK FORM -->
+                <form id="task-form" class="task-form">
+
+                    <div class="input-group task-name-group">
+
+                        <label for="task-input">Task Title</label>
+
+                        <input
+                            type="text"
+                            id="task-input"
+                            placeholder="What do you need to do?"
+                            required
+                            maxlength="150"
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="task-category">Category</label>
+
+                        <select id="task-category">
+
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Learning">Learning</option>
+                            <option value="Projects">Projects</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="task-priority">Priority</label>
+
+                        <select id="task-priority">
+
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="task-due-date">Due Date</label>
+
+                        <input
+                            type="date"
+                            id="task-due-date"
+                        >
+
+                    </div>
+
+
+                    <div class="input-group task-notes-group">
+
+                        <label for="task-notes">Task Notes</label>
+
+                        <textarea
+                            id="task-notes"
+                            rows="2"
+                            placeholder="Add more details about this task..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button type="submit" id="add-task-btn">
+                        + Add Task
+                    </button>
+
+                </form>
+
+
+                <!-- TASK TOOLBAR -->
+                <div class="task-toolbar">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="task-search"
+                            placeholder="Search your tasks..."
+                        >
+
+                    </div>
+
+                    <div class="task-total">
+                        Your tasks
+                    </div>
+
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="filter-tabs">
+
+                    <button
+                        class="filter-btn active"
+                        data-filter="all"
+                    >
+                        All Tasks
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="pending"
+                    >
+                        Pending
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="completed"
+                    >
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <!-- CATEGORY AND SORT -->
+                <div class="filter-controls">
+
+                    <div class="category-filter-group">
+
+                        <label for="category-filter">
+                            Category:
+                        </label>
+
+                        <select id="category-filter">
+
+                            <option value="all">All Categories</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Learning">Learning</option>
+                            <option value="Projects">Projects</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="sort-filter">
+
+                        <label for="task-sort">
+                            Sort:
+                        </label>
+
+                        <select id="task-sort">
+
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="priority">Priority</option>
+                            <option value="due-date">Due Date</option>
+                            <option value="alphabetical">Alphabetical</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BACKUP CONTROLS -->
+                <div class="backup-controls">
+
+                    <button id="export-backup-btn" type="button">
+                        ↓ Export Backup
+                    </button>
+
+                    <button id="import-backup-btn" type="button">
+                        ↑ Import Backup
+                    </button>
+
+                    <input
+                        type="file"
+                        id="import-backup-file"
+                        accept=".json,application/json"
+                        hidden
+                    >
+
+                </div>
+
+
+                <!-- TASK LIST -->
+                <ul id="task-list" class="task-list"></ul>
+
+
+                <!-- EMPTY STATE -->
+                <div id="empty-state" class="empty-state">
+
+                    <div class="empty-state-icon">
+                        ✓
+                    </div>
+
+                    <h3>No tasks found</h3>
+
+                    <p>
+                        Add a new task or change your filters.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+
+                <p>
+                    © 2026 SmartTask. Stay organised and productive.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
